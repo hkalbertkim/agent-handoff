@@ -16,11 +16,17 @@ A local-first shared workspace where two people follow the same task, hand over 
 
 </div>
 
+[Quick start](#quick-start) · [Try the handoff](#try-the-handoff) · [Current scope](#current-scope)
+
+<br />
+
 ## See it in action
 
 ![Real Developer A and Developer B browser sessions](demo/agent-handoff-two-developers.gif)
 
 *Actual Chromium recordings: Developer A (left) passes control to Developer B (right). The two pages use one server-owned task state. No simulated UI.*
+
+<br />
 
 ## Contents
 
@@ -30,6 +36,8 @@ A local-first shared workspace where two people follow the same task, hand over 
 - [Verify it](#verify-it) — run automated tests and browser recordings
 - [Current scope](#current-scope) — verified features and limitations
 - [Troubleshooting](#troubleshooting) — common setup issues
+
+<br />
 
 ## Quick start
 
@@ -52,6 +60,8 @@ Open the A link in one browser window and the B link in another window **on the 
 
 > **Security:** Invitation URLs contain private bearer tokens. The server binds to `127.0.0.1` by default. Do not publish the links or expose the server to the internet.
 
+<br />
+
 ## Try the handoff
 
 | Step | Developer A | Developer B | Result |
@@ -64,6 +74,8 @@ Open the A link in one browser window and the B link in another window **on the 
 | **6. Complete** | Observe | Click **Apply safe fix & test** | **3/3 password-boundary assertions pass** |
 
 The fixture corrects `password.length > 8` to `password.length >= 8` while preserving authentication.
+
+<br />
 
 ## How it works
 
@@ -78,6 +90,8 @@ The server is the **single source of truth**. Browsers display its state; they d
 | **Policy and tests** | Constraints are checked by the server, not trusted to an AI prompt |
 
 The interface uses an off-white canvas with pale blue and lavender accents. Detailed fixture output and developer verification controls stay in expandable sections.
+
+<br />
 
 ## Verify it
 
@@ -99,6 +113,8 @@ The browser run saves `developer-a-real-browser.webm`, `developer-b-real-browser
 
 [View recorded browser evidence and CI](https://github.com/hkalbertkim/agent-handoff/actions/workflows/browser-qc.yml)
 
+<br />
+
 ## Current scope
 
 | Implemented and tested | Not implemented |
@@ -119,6 +135,8 @@ OPENAI_API_KEY=your_key OPENAI_MODEL=your_model npm start
 
 Keep API keys local and out of the repository.
 
+<br />
+
 ## Troubleshooting
 
 | Issue | Fix |
@@ -129,6 +147,8 @@ Keep API keys local and out of the repository.
 | Both windows show the same participant | Open the two **different** URLs printed in the terminal |
 | A page seems out of sync | Refresh; the server sends its current authoritative state |
 | Playwright recording fails | Install Playwright and Chromium with the commands above |
+
+<br />
 
 ## Development
 
